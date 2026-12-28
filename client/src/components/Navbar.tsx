@@ -1,13 +1,11 @@
 import { ArrowUpRightIcon, BikeIcon, ChevronDownIcon, LogOutIcon, MapPinIcon, MenuIcon, PackageIcon, SearchIcon, ShieldIcon, ShoppingCartIcon, UserIcon, XIcon } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 const Navbar = () => {
     const user: any = {name: "Sagar Negi", email: "sagarnegi2602@gmail.com", isAdmin: true};
-    const {cartCount, setIsCartOpen} = {
-        cartCount: 5,
-        setIsCartOpen: (_data: any) => {}
-    };
+    const {cartCount, setIsCartOpen} = useCart();
     const [searchQuery, setSearchQuery] = useState("");
     const [userMenuOpen, setUserMenuOpen] = useState(false);
     const navigate = useNavigate();
@@ -57,7 +55,7 @@ const Navbar = () => {
                 {/* Cart */}
                 <button className="relative p-2 rounded-xl" onClick={() => setIsCartOpen(true)}>
                     <ShoppingCartIcon className="size-5 text-zinc-900"/>
-                    {user && cartCount > 0 && <span className="absolute -top-1 -right-1 size-4 bg-app-orange text-white text-[10px] rounded-full flex-center">{cartCount}</span>}
+                    {cartCount > 0 && <span className="absolute -top-1 -right-1 size-4 bg-app-orange text-white text-[10px] rounded-full flex-center">{cartCount}</span>}
                 </button>
                 {/* User */}
                 <div className="relative">
