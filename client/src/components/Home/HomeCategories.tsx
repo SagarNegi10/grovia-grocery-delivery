@@ -13,7 +13,7 @@ const HomeCategories = () => {
         <div className="flex items-center mt-8 overflow-x-scroll no-scrollbar">
             {categoriesData.map((cat) => (
                 <Link key={cat.slug} 
-                to={`/prodcuts?category=${cat.slug}`} 
+                to={`/products?category=${cat.slug}`} 
                 onClick={() => window.scrollTo(0,0)}
                 className="group flex flex-col items-center gap-3 p-4"
                 >
