@@ -89,7 +89,7 @@ const Navbar = () => {
                                 <div className="" onClick={() => setUserMenuOpen(false)}>
                                     {!user && <Link to='/login' className="dropdown-link"><UserIcon size={16}/>Sign In</Link>}
 
-                                    {user && <Link to='/orders' className="dropdown-link"><PackageIcon size={16}/>My Orders In</Link>}
+                                    {user && <Link to='/orders' className="dropdown-link"><PackageIcon size={16}/>My Orders</Link>}
 
                                     {user && <Link to='/addresses' className="dropdown-link"><MapPinIcon size={16}/>Addresses</Link>}
 
